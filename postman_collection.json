@@ -1,0 +1,154 @@
+{
+    "info": {
+        "name": "ContainTrack Registration API",
+        "description": "API collection for testing the registration endpoint",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Register - Success (201)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"company_name\": \"Acme Corporation\",\n  \"name\": \"John Doe\",\n  \"email\": \"john@acme.com\",\n  \"password\": \"SecurePass123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Successful registration with valid data"
+            },
+            "response": []
+        },
+        {
+            "name": "Register - Missing Fields (400)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"John Doe\",\n  \"password\": \"SecurePass123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Missing required fields: company_name and email"
+            },
+            "response": []
+        },
+        {
+            "name": "Register - Duplicate Email (409)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"company_name\": \"Another Company\",\n  \"name\": \"Jane Smith\",\n  \"email\": \"john@acme.com\",\n  \"password\": \"SecurePass123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Attempt to register with an already existing email"
+            },
+            "response": []
+        },
+        {
+            "name": "Register - Weak Password (422)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"company_name\": \"Test Company\",\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"weak\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Password that doesn't meet requirements (too short, no uppercase, no number)"
+            },
+            "response": []
+        },
+        {
+            "name": "Register - Invalid Email Format (422)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"company_name\": \"Test Company\",\n  \"name\": \"Test User\",\n  \"email\": \"not-an-email\",\n  \"password\": \"SecurePass123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Invalid email format"
+            },
+            "response": []
+        },
+        {
+            "name": "Register - Company Name Too Long (422)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"company_name\": \"This is a very long company name that exceeds the maximum allowed length of 255 characters. This is a very long company name that exceeds the maximum allowed length of 255 characters. This is a very long company name that exceeds the maximum allowed length of 255 characters.\",\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"SecurePass123\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/auth/register",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "auth", "register"]
+                },
+                "description": "Company name exceeding 255 characters"
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        }
+    ]
+}
